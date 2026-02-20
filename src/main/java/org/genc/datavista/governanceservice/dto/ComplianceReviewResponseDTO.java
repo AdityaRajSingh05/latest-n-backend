@@ -5,17 +5,18 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 /**
- * Response DTO for compliance review API.
+ * DTO for sending compliance review details to the frontend.
  */
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class ComplianceReviewResponseDTO {
     private Long id;
     private Long datasetId;
-    private Boolean maskingApplied;
+    private Boolean encryptionApplied;
     private String retentionPeriod;
     private String encryptionPolicyStatus;
     private String retentionPolicyStatus;
-    private String policyStatus;
     private String complianceStatus;
+    private String comment;
+    private String datasetName;
     private LocalDateTime lastReviewed;
 }

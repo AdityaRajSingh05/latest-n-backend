@@ -20,11 +20,10 @@ public class ComplianceReview {
     @Column(name = "dataset_id", nullable = false)
     private Long datasetId;
 
-    @Column(name = "masking_applied")
-    private Boolean maskingApplied;
+    @Column(name = "encryption_applied")
+    private Boolean encryptionApplied;
 
     @Column(name = "retention_period")
-
     private String retentionPeriod;
 
     @Column(name = "encryption_policy_status")
@@ -33,11 +32,11 @@ public class ComplianceReview {
     @Column(name = "retention_policy_status")
     private String retentionPolicyStatus;
 
-    @Column(name = "policy_status", nullable = false)
-    private String policyStatus;
-
     @Column(name = "compliance_status", nullable = false)
     private String complianceStatus;
+
+    @Column(name = "comment")
+    private String comment;
 
     @Column(name = "last_reviewed", nullable = false)
     private LocalDateTime lastReviewed;
@@ -50,10 +49,10 @@ public class ComplianceReview {
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
+        if (createdAt == null) createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
         if (lastReviewed == null) {
-            lastReviewed = LocalDateTime.now();
+            // keep null for proper "Under Review" logic
         }
     }
 

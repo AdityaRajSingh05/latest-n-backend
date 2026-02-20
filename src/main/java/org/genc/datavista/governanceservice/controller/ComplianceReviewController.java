@@ -1,64 +1,47 @@
 package org.genc.datavista.governanceservice.controller;
 
-import jakarta.validation.Valid;
-import org.genc.datavista.governanceservice.dto.ComplianceReviewRequestDTO;
+import lombok.RequiredArgsConstructor;
 import org.genc.datavista.governanceservice.dto.ComplianceReviewResponseDTO;
 import org.genc.datavista.governanceservice.dto.ComplianceReviewUpdateDTO;
 import org.genc.datavista.governanceservice.service.ComplianceReviewService;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 /**
- * REST controller for Compliance Review operations.
- * Provides endpoints at /api/v1/compliance_reviews.
+ * Controller for Compliance Reviews.
  */
 @RestController
 @RequestMapping("/api/v1/compliance_reviews")
-@CrossOrigin(origins = "*")
+@RequiredArgsConstructor
+@CrossOrigin(origins = "*") // Allow any origin for simplicity
 public class ComplianceReviewController {
 
     private final ComplianceReviewService reviewService;
 
-    public ComplianceReviewController(ComplianceReviewService reviewService) {
-        this.reviewService = reviewService;
-    }
-
-    /**
-     * GET /api/v1/compliance_reviews - Fetch all compliance reviews.
-     */
     @GetMapping
     public ResponseEntity<List<ComplianceReviewResponseDTO>> getAllReviews() {
         return ResponseEntity.ok(reviewService.getAllReviews());
     }
 
-    /**
-     * GET /api/v1/compliance_reviews/{id} - Fetch single review details.
-     */
     @GetMapping("/{id}")
-    public ResponseEntity<ComplianceReviewResponseDTO> getReviewById(@PathVariable Long id) {
-        return ResponseEntity.ok(reviewService.getReviewById(id));
+    public ResponseEntity<ComplianceReviewResponseDTO> getReview(@PathVariable Long id) {
+        return ResponseEntity.ok(reviewService.getReview(id));
     }
 
-    /**
-     * POST /api/v1/compliance_reviews - Create a new compliance review.
-     */
-    @PostMapping
-    public ResponseEntity<ComplianceReviewResponseDTO> createReview(
-            @Valid @RequestBody ComplianceReviewRequestDTO requestDTO) {
-        ComplianceReviewResponseDTO created = reviewService.createReview(requestDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
-    }
-
-    /**
-     * PATCH /api/v1/compliance_reviews/{id} - Update an existing review.
-     */
     @PatchMapping("/{id}")
     public ResponseEntity<ComplianceReviewResponseDTO> updateReview(
             @PathVariable Long id,
             @RequestBody ComplianceReviewUpdateDTO updateDTO) {
         return ResponseEntity.ok(reviewService.updateReview(id, updateDTO));
     }
+
+    @PostMapping("/seed")
+    public ResponseEntity<String> seedData() {
+        reviewService.seedTestData();
+        return ResponseEntity.ok("Seeding initiated. Note: Dates might need manual adjustment if not using special logic.");
+    }
+
+
 }
